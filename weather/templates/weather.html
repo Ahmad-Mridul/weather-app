@@ -1,0 +1,28 @@
+{% extends "master.html" %}
+{% block title %}Weather | Home{% endblock title %}
+{% block content %}
+<div class="weather-body">
+    <h1>Today's Sky</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="">
+            <label for="city">City: </label>
+            <input type="text" name="city" id="">
+        </div>
+    </form>
+    
+    {% if code %}
+        <div class="info">
+        <h2>Country Code: {{code}}</h2>
+        <p>Coordinate: {{coordinate}}</p>
+        <p>Temp: {{temp}}</p>
+        <p>Pressure: {{pressure}} </p>
+        <p>Humidity: {{humidity}}</p>
+    </div>
+    {% else %}
+        <p>{{error}}</p>
+    {% endif %}
+        
+</div>
+
+{% endblock content %}
